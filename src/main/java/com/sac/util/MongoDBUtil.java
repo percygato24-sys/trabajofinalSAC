@@ -10,7 +10,9 @@ import com.mongodb.client.MongoDatabase;
  */
 public class MongoDBUtil {
 
-    private static final String MONGO_URI = "mongodb+srv://percygato24_db_user:Cv8TYrdBYXS3rtlN@cluster0.ha6hkwq.mongodb.net/?retryWrites=true&w=majority";
+    private static final String MONGO_URI = System.getenv("MONGO_URI") != null
+        ? System.getenv("MONGO_URI")
+        : "mongodb+srv://percygato24_db_user:Cv8TYrdBYXS3rtlN@cluster0.ha6hkwq.mongodb.net/sac_municipalidad?retryWrites=true&w=majority";
     private static final String DB_NAME   = "sac_municipalidad";
 
     private static MongoClient mongoClient;
