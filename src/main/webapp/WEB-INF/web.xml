@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee
+         https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+         version="6.0">
+
+  <display-name>Sistema de Atención Ciudadana - SAC</display-name>
+
+  <welcome-file-list>
+    <welcome-file>index.jsp</welcome-file>
+  </welcome-file-list>
+
+  <servlet>
+    <servlet-name>AuthServlet</servlet-name>
+    <servlet-class>com.sac.servlet.AuthServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>AuthServlet</servlet-name>
+    <url-pattern>/auth/*</url-pattern>
+  </servlet-mapping>
+
+  <servlet>
+    <servlet-name>SolicitudServlet</servlet-name>
+    <servlet-class>com.sac.servlet.SolicitudServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>SolicitudServlet</servlet-name>
+    <url-pattern>/solicitud/*</url-pattern>
+  </servlet-mapping>
+
+  <servlet>
+    <servlet-name>SeguimientoServlet</servlet-name>
+    <servlet-class>com.sac.servlet.SeguimientoServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>SeguimientoServlet</servlet-name>
+    <url-pattern>/seguimiento/*</url-pattern>
+  </servlet-mapping>
+
+  <servlet>
+    <servlet-name>ReporteServlet</servlet-name>
+    <servlet-class>com.sac.servlet.ReporteServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>ReporteServlet</servlet-name>
+    <url-pattern>/reporte/*</url-pattern>
+  </servlet-mapping>
+
+  <servlet>
+    <servlet-name>EncuestaServlet</servlet-name>
+    <servlet-class>com.sac.servlet.EncuestaServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>EncuestaServlet</servlet-name>
+    <url-pattern>/encuesta/*</url-pattern>
+  </servlet-mapping>
+
+  <filter>
+    <filter-name>AuthFilter</filter-name>
+    <filter-class>com.sac.servlet.AuthFilter</filter-class>
+  </filter>
+  <filter-mapping>
+    <filter-name>AuthFilter</filter-name>
+    <url-pattern>/views/*</url-pattern>
+  </filter-mapping>
+
+  <session-config>
+    <session-timeout>30</session-timeout>
+  </session-config>
+</web-app>
