@@ -468,49 +468,49 @@
               <div class="col-6 col-md-4">
                 <label class="pago-method" onclick="selPago(this)">
                   <input type="radio" name="metodoPago" value="Yape" required>
-                  <div class="pm-logo pm-yape rounded-2">YAPE</div>
+                  <img src="${pageContext.request.contextPath}/img/pagos/yape.svg" style="height:32px;border-radius:6px">
                   <div><div class="fw-semibold small">Yape</div><div style="font-size:.72rem;color:#888">BCP digital</div></div>
                 </label>
               </div>
               <div class="col-6 col-md-4">
                 <label class="pago-method" onclick="selPago(this)">
                   <input type="radio" name="metodoPago" value="Plin">
-                  <div class="pm-logo pm-plin rounded-2">PLIN</div>
+                  <img src="${pageContext.request.contextPath}/img/pagos/plin.svg" style="height:32px;border-radius:6px">
                   <div><div class="fw-semibold small">Plin</div><div style="font-size:.72rem;color:#888">BBVA / Interbank</div></div>
                 </label>
               </div>
               <div class="col-6 col-md-4">
                 <label class="pago-method" onclick="selPago(this)">
                   <input type="radio" name="metodoPago" value="BCP">
-                  <div class="pm-logo pm-bcp rounded-2">BCP</div>
+                  <img src="${pageContext.request.contextPath}/img/pagos/bcp.svg" style="height:32px;border-radius:6px">
                   <div><div class="fw-semibold small">BCP</div><div style="font-size:.72rem;color:#888">Banco de Crédito</div></div>
                 </label>
               </div>
               <div class="col-6 col-md-4">
                 <label class="pago-method" onclick="selPago(this)">
                   <input type="radio" name="metodoPago" value="BBVA">
-                  <div class="pm-logo pm-bbva rounded-2">BBVA</div>
+                  <img src="${pageContext.request.contextPath}/img/pagos/bbva.svg" style="height:32px;border-radius:6px">
                   <div><div class="fw-semibold small">BBVA</div><div style="font-size:.72rem;color:#888">Continental</div></div>
                 </label>
               </div>
               <div class="col-6 col-md-4">
                 <label class="pago-method" onclick="selPago(this)">
                   <input type="radio" name="metodoPago" value="Interbank">
-                  <div class="pm-logo pm-inter rounded-2">IBK</div>
+                  <img src="${pageContext.request.contextPath}/img/pagos/interbank.svg" style="height:32px;border-radius:6px">
                   <div><div class="fw-semibold small">Interbank</div><div style="font-size:.72rem;color:#888">Interbank</div></div>
                 </label>
               </div>
               <div class="col-6 col-md-4">
                 <label class="pago-method" onclick="selPago(this)">
                   <input type="radio" name="metodoPago" value="Banco de la Nación">
-                  <div class="pm-logo pm-nacion rounded-2">BN</div>
+                  <img src="${pageContext.request.contextPath}/img/pagos/nacion.svg" style="height:32px;border-radius:6px">
                   <div><div class="fw-semibold small">Bco. Nación</div><div style="font-size:.72rem;color:#888">Banco de la Nación</div></div>
                 </label>
               </div>
               <div class="col-6 col-md-4">
                 <label class="pago-method" onclick="selPago(this)">
                   <input type="radio" name="metodoPago" value="Efectivo en caja">
-                  <div class="pm-logo pm-cash rounded-2">💵</div>
+                  <img src="${pageContext.request.contextPath}/img/pagos/cash.svg" style="height:32px;border-radius:6px">
                   <div><div class="fw-semibold small">Caja municipal</div><div style="font-size:.72rem;color:#888">Pago presencial</div></div>
                 </label>
               </div>

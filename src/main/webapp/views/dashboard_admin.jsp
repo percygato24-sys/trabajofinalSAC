@@ -1,6 +1,7 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
+<%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -263,6 +264,11 @@
         </a>
       </li>
       <li class="nav-item">
+        <a class="nav-link" id="tab-pagos-btn" data-bs-toggle="tab" href="#tabPagos">
+          <i class="bi bi-cash-coin"></i> Pagos
+        </a>
+      </li>
+      <li class="nav-item">
         <a class="nav-link" id="tab-reg-btn" data-bs-toggle="tab" href="#tabRegistro">
           <i class="bi bi-person-plus"></i> Registrar Personal
         </a>
@@ -387,6 +393,127 @@
           </table>
         </div>
       </div><!-- /tabSolicitudes -->
+
+      <!-- TAB PAGOS -->
+      <div class="tab-pane fade" id="tabPagos">
+        <style>
+          @keyframes slideIn { from{opacity:0;transform:translateX(-20px)} to{opacity:1;transform:translateX(0)} }
+          .pago-card { border-radius:16px; overflow:hidden; box-shadow:0 4px 20px rgba(0,0,0,.1);
+            transition: transform .2s, box-shadow .2s; animation: slideIn .4s ease both; }
+          .pago-card:hover { transform:translateY(-4px); box-shadow:0 8px 28px rgba(0,0,0,.18); }
+          .pago-card .pago-header { padding:16px 20px; display:flex; align-items:center; gap:14px; }
+          .pago-card .pago-logo { width:72px; height:40px; border-radius:8px; object-fit:contain; background:#fff; padding:4px; }
+          .pago-card .pago-body { background:#fff; padding:16px 20px; }
+          .pago-badge { font-size:.72rem; padding:4px 12px; border-radius:20px; font-weight:700; }
+          .metodo-pill { display:inline-flex; align-items:center; gap:6px; background:#f0f4ff;
+            border:1.5px solid #c5cae9; border-radius:20px; padding:4px 12px; font-size:.8rem; font-weight:600; }
+        </style>
+
+        <div class="d-flex align-items-center justify-content-between mb-3">
+          <div>
+            <h6 class="fw-bold mb-0" style="color:var(--sac-primary)">
+              <i class="bi bi-cash-stack me-2 text-success"></i>Pagos registrados
+            </h6>
+            <small class="text-muted">Solicitudes de tipo PAGO enviadas por ciudadanos</small>
+          </div>
+          <div class="d-flex gap-2">
+            <img src="${pageContext.request.contextPath}/img/pagos/yape.svg"   style="height:28px;border-radius:6px" title="Yape">
+            <img src="${pageContext.request.contextPath}/img/pagos/plin.svg"   style="height:28px;border-radius:6px" title="Plin">
+            <img src="${pageContext.request.contextPath}/img/pagos/bcp.svg"    style="height:28px;border-radius:6px" title="BCP">
+            <img src="${pageContext.request.contextPath}/img/pagos/bbva.svg"   style="height:28px;border-radius:6px" title="BBVA">
+            <img src="${pageContext.request.contextPath}/img/pagos/interbank.svg" style="height:28px;border-radius:6px" title="Interbank">
+            <img src="${pageContext.request.contextPath}/img/pagos/nacion.svg" style="height:28px;border-radius:6px" title="Bco. Nación">
+            <img src="${pageContext.request.contextPath}/img/pagos/cash.svg"   style="height:28px;border-radius:6px" title="Caja">
+          </div>
+        </div>
+
+        <div class="row g-3" id="pagos-grid">
+          <c:set var="hayPagos" value="false"/>
+          <c:forEach var="s" items="${solicitudes}" varStatus="st">
+            <c:if test="${s.tipo == 'PAGO'}">
+              <c:set var="hayPagos" value="true"/>
+              <c:set var="metodo" value="${s.descripcion}"/>
+              <%-- Detectar método del texto de descripción --%>
+              <c:set var="logoFile" value="cash.svg"/>
+              <c:if test="${fn:containsIgnoreCase(s.descripcion,'yape') or fn:containsIgnoreCase(s.descripcion,'Yape')}">
+                <c:set var="logoFile" value="yape.svg"/>
+              </c:if>
+              <c:if test="${fn:containsIgnoreCase(s.descripcion,'plin')}"><c:set var="logoFile" value="plin.svg"/></c:if>
+              <c:if test="${fn:containsIgnoreCase(s.descripcion,'bcp') or fn:containsIgnoreCase(s.descripcion,'BCP')}"><c:set var="logoFile" value="bcp.svg"/></c:if>
+              <c:if test="${fn:containsIgnoreCase(s.descripcion,'bbva')}"><c:set var="logoFile" value="bbva.svg"/></c:if>
+              <c:if test="${fn:containsIgnoreCase(s.descripcion,'interbank')}"><c:set var="logoFile" value="interbank.svg"/></c:if>
+              <c:if test="${fn:containsIgnoreCase(s.descripcion,'naci')}"><c:set var="logoFile" value="nacion.svg"/></c:if>
+
+              <div class="col-md-6 col-lg-4" style="animation-delay:${st.index * 0.08}s">
+                <div class="pago-card">
+                  <div class="pago-header"
+                       style="background:linear-gradient(135deg,#1b5e20,#2e7d32)">
+                    <img src="${pageContext.request.contextPath}/img/pagos/${logoFile}"
+                         class="pago-logo" alt="logo">
+                    <div class="text-white">
+                      <div class="fw-bold" style="font-size:.95rem">${s.asunto}</div>
+                      <div style="font-size:.75rem;opacity:.8">${s.codigoSeguimiento}</div>
+                    </div>
+                    <div class="ms-auto">
+                      <c:choose>
+                        <c:when test="${s.estado == 'PENDIENTE'}">
+                          <span class="pago-badge bg-warning text-dark">Pendiente</span>
+                        </c:when>
+                        <c:when test="${s.estado == 'RESUELTO'}">
+                          <span class="pago-badge bg-success text-white">Pagado</span>
+                        </c:when>
+                        <c:otherwise>
+                          <span class="pago-badge bg-light text-dark">${s.estado}</span>
+                        </c:otherwise>
+                      </c:choose>
+                    </div>
+                  </div>
+                  <div class="pago-body">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                      <div>
+                        <div class="fw-bold small">${s.ciudadanoNombre}</div>
+                        <div class="text-muted" style="font-size:.75rem">
+                          DNI: ${s.ciudadanoDni}
+                          <c:if test="${not empty s.ciudadanoTelefono}">
+                            &nbsp;·&nbsp;<i class="bi bi-telephone"></i> ${s.ciudadanoTelefono}
+                          </c:if>
+                        </div>
+                      </div>
+                      <div class="text-muted small text-end">
+                        <fmt:formatDate value="${s.fechaRegistro}" pattern="dd/MM/yyyy"/>
+                      </div>
+                    </div>
+                    <c:if test="${not empty s.descripcion}">
+                      <div class="mb-2">
+                        <span class="metodo-pill">
+                          <i class="bi bi-credit-card"></i>
+                          ${s.descripcion}
+                        </span>
+                      </div>
+                    </c:if>
+                    <div class="d-flex justify-content-end">
+                      <a href="${pageContext.request.contextPath}/solicitud/detalle?id=${s.id}"
+                         class="btn btn-sm btn-success rounded-pill px-3">
+                        <i class="bi bi-eye"></i> Ver detalle
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </c:if>
+          </c:forEach>
+
+          <c:if test="${!hayPagos}">
+            <div class="col-12">
+              <div class="text-center py-5" style="background:#f8fffe;border-radius:16px;border:2px dashed #a5d6a7">
+                <div style="font-size:4rem">💳</div>
+                <h6 class="mt-3 text-muted">No hay pagos registrados aún</h6>
+                <p class="text-muted small">Cuando los ciudadanos envíen solicitudes de pago, aparecerán aquí.</p>
+              </div>
+            </div>
+          </c:if>
+        </div>
+      </div><!-- /tabPagos -->
 
       <!-- TAB REGISTRAR PERSONAL -->
       <div class="tab-pane fade" id="tabRegistro">

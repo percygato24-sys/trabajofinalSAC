@@ -448,7 +448,7 @@
     const backDiv = document.createElement('div');
     backDiv.className = 'wa-preguntas mt-2';
     backDiv.innerHTML = `
-      <a href="https://wa.me/51933479498?text=${encodeURIComponent(r.waMensaje)}"
+      <a href="https://wa.me/51933479498?text=\${encodeURIComponent(r.waMensaje)}"
          target="_blank" rel="noopener" class="wa-pregunta-btn text-center"
          style="background:#25d366;color:#fff;border-color:#25d366;text-decoration:none">
         <i class="bi bi-whatsapp me-1"></i> Continuar en WhatsApp
