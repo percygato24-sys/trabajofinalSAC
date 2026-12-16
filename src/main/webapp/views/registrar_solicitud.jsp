@@ -257,6 +257,8 @@
 <div id="form-screen">
 <form action="${pageContext.request.contextPath}/solicitud/registrar" method="post" id="main-form">
   <input type="hidden" name="tipo" id="campo-tipo">
+  <input type="hidden" name="asunto" id="campo-asunto-final">
+  <input type="hidden" name="descripcion" id="campo-desc-final">
 
   <div class="form-wrapper fade-up">
 
@@ -348,7 +350,7 @@
           </div>
           <div class="mb-3">
             <label class="form-label">Tipo de trámite *</label>
-            <select name="asunto" class="form-select" id="asunto-tramite">
+            <select class="form-select" id="asunto-tramite">
               <option value="">-- Seleccione el trámite --</option>
               <optgroup label="Licencias">
                 <option>Licencia de funcionamiento</option>
@@ -371,7 +373,7 @@
           </div>
           <div class="mb-3">
             <label class="form-label">Descripción / detalles adicionales *</label>
-            <textarea name="descripcion" class="form-control" rows="4" required maxlength="2000"
+            <textarea id="desc-tramite" class="form-control" rows="4" maxlength="2000"
                       placeholder="Describe tu trámite, indica si tienes documentación de respaldo..."></textarea>
           </div>
           <div class="mb-3">
@@ -403,11 +405,11 @@
                 </div>
               </c:forEach>
             </div>
-            <input type="hidden" name="asunto" id="asunto-consulta">
+            <input type="hidden" id="asunto-consulta">
           </div>
           <div class="mb-3">
             <label class="form-label">¿Cuál es tu consulta? *</label>
-            <textarea name="descripcion" class="form-control" rows="5" required maxlength="2000"
+            <textarea id="desc-consulta" class="form-control" rows="5" maxlength="2000"
                       placeholder="Escribe tu pregunta con el mayor detalle posible. Incluye referencias, fechas o documentos si los tienes..."></textarea>
           </div>
           <div class="mb-3">
@@ -439,7 +441,7 @@
           </div>
           <div class="mb-3">
             <label class="form-label">Concepto de pago *</label>
-            <select name="asunto" class="form-select">
+            <select class="form-select" id="asunto-pago">
               <option value="">-- Seleccione el concepto --</option>
               <optgroup label="Tributos">
                 <option>Impuesto predial — 1er trimestre</option>
@@ -518,7 +520,7 @@
           </div>
           <div class="mb-3">
             <label class="form-label">Número de operación / referencia <small class="text-muted">(si ya pagó)</small></label>
-            <input type="text" name="descripcion" class="form-control"
+            <input type="text" id="desc-pago" class="form-control"
                    placeholder="Ej: Operación N° 123456 — Yape — S/ 85.00">
           </div>
         </div>
@@ -533,7 +535,7 @@
           </div>
           <div class="mb-3">
             <label class="form-label">Área responsable *</label>
-            <select name="asunto" class="form-select">
+            <select class="form-select" id="asunto-reclamo">
               <option value="">-- ¿A qué área va dirigido? --</option>
               <option>Obras públicas — daño en vía pública</option>
               <option>Limpieza — acumulación de basura</option>
@@ -576,7 +578,7 @@
           </div>
           <div class="mb-3">
             <label class="form-label">Descripción del problema *</label>
-            <textarea name="descripcion" class="form-control" rows="5" required maxlength="2000"
+            <textarea id="desc-reclamo" class="form-control" rows="5" maxlength="2000"
                       placeholder="Describe el problema con detalle: ¿qué ocurrió?, ¿cuándo?, ¿dónde? Incluye dirección exacta si aplica..."></textarea>
           </div>
           <div class="mb-3">
@@ -613,7 +615,7 @@
                   onclick="irPaso(2)">
             <i class="bi bi-pencil me-1"></i> Editar
           </button>
-          <button type="submit" class="btn-enviar" id="btn-submit">
+          <button type="button" class="btn-enviar" id="btn-submit" onclick="enviarFormulario()">
             <i class="bi bi-send-fill"></i> Enviar solicitud
           </button>
         </div>
@@ -686,21 +688,74 @@
   function generarResumen() {
     const nombre = document.getElementById('ciudadanoNombre').value || '—';
     const c = config[tipoActual];
-    let asunto = '';
-    if (tipoActual === 'TRAMITE')  asunto = document.getElementById('asunto-tramite').value;
-    if (tipoActual === 'CONSULTA') asunto = document.getElementById('asunto-consulta').value;
-    if (tipoActual === 'PAGO')     asunto = document.querySelector('[name="asunto"]').value;
-    if (tipoActual === 'RECLAMO')  asunto = document.querySelector('#detalle-RECLAMO [name="asunto"]').value;
+    let asunto = getAsunto();
+    let desc   = getDesc();
 
     document.getElementById('resumen-box').innerHTML = `
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
-        <div><div style="font-size:.75rem;color:#888;text-transform:uppercase">Tipo</div>
-          <div style="font-weight:700">${c.icon} ${tipoActual}</div></div>
-        <div><div style="font-size:.75rem;color:#888;text-transform:uppercase">Ciudadano</div>
-          <div style="font-weight:700">${nombre}</div></div>
-        <div style="grid-column:1/-1"><div style="font-size:.75rem;color:#888;text-transform:uppercase">Asunto</div>
-          <div style="font-weight:600">${asunto || '—'}</div></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+        <div>
+          <div style="font-size:.72rem;color:#888;text-transform:uppercase;font-weight:600">Tipo</div>
+          <div style="font-weight:800;font-size:1rem">${c.icon} ${tipoActual}</div>
+        </div>
+        <div>
+          <div style="font-size:.72rem;color:#888;text-transform:uppercase;font-weight:600">Ciudadano</div>
+          <div style="font-weight:700">${nombre}</div>
+        </div>
+        <div style="grid-column:1/-1">
+          <div style="font-size:.72rem;color:#888;text-transform:uppercase;font-weight:600">Asunto</div>
+          <div style="font-weight:600;color:#333">${asunto || '<span style="color:red">⚠ Por favor selecciona un asunto</span>'}</div>
+        </div>
+        <div style="grid-column:1/-1">
+          <div style="font-size:.72rem;color:#888;text-transform:uppercase;font-weight:600">Descripción</div>
+          <div style="font-size:.88rem;color:#555">${desc || '<span style="color:#aaa">Sin descripción adicional</span>'}</div>
+        </div>
       </div>`;
+  }
+
+  function getAsunto() {
+    if (tipoActual === 'TRAMITE')  return document.getElementById('asunto-tramite').value;
+    if (tipoActual === 'CONSULTA') return document.getElementById('asunto-consulta').value;
+    if (tipoActual === 'PAGO')     return document.getElementById('asunto-pago').value;
+    if (tipoActual === 'RECLAMO')  return document.getElementById('asunto-reclamo').value;
+    return '';
+  }
+
+  function getDesc() {
+    if (tipoActual === 'TRAMITE')  return document.getElementById('desc-tramite').value;
+    if (tipoActual === 'CONSULTA') return document.getElementById('desc-consulta').value;
+    if (tipoActual === 'PAGO') {
+      const metodo = document.querySelector('input[name="metodoPago"]:checked');
+      const ref    = document.getElementById('desc-pago').value;
+      return (metodo ? 'Método: ' + metodo.value : '') + (ref ? ' — ' + ref : '');
+    }
+    if (tipoActual === 'RECLAMO')  return document.getElementById('desc-reclamo').value;
+    return '';
+  }
+
+  function enviarFormulario() {
+    // Validar paso 1
+    const nombre = document.getElementById('ciudadanoNombre').value.trim();
+    const dni    = document.querySelector('[name="ciudadanoDni"]').value.trim();
+    if (!nombre || !dni || dni.length !== 8) {
+      alert('Por favor completa tu nombre completo y DNI (8 dígitos).');
+      irPaso(1); return;
+    }
+    // Obtener asunto y descripción del tipo activo
+    const asunto = getAsunto();
+    const desc   = getDesc();
+    if (!asunto) {
+      alert('Por favor selecciona un asunto para tu ' + tipoActual.toLowerCase() + '.');
+      irPaso(2); return;
+    }
+    if (!desc && tipoActual !== 'PAGO') {
+      alert('Por favor escribe una descripción.');
+      irPaso(2); return;
+    }
+    // Copiar a campos maestros ocultos
+    document.getElementById('campo-asunto-final').value = asunto;
+    document.getElementById('campo-desc-final').value   = desc;
+    // Enviar
+    document.getElementById('main-form').submit();
   }
 
   // Área consulta
