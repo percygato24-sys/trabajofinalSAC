@@ -62,3 +62,5 @@ SAC/
             ├── reporte.jsp
             └── encuesta.jsp
 ```
+
+<!-- Deploy: 2026-12-16 14:18 -->
